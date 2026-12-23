@@ -12,143 +12,153 @@
 <meta property="og:type" content="profile">
 <style>
   :root{
-    --ink:#0f172a;
-    --body:#475467;
-    --muted:#667085;
-    --line:#e4e7ec;
-    --accent:#1d4ed8;
-    --accent-soft:#eef3ff;
-    --bg:#ffffff;
-    --alt:#f8fafc;
-    --maxw:1060px;
+    --ink:#0b1016;
+    --hero:#0d141b;
+    --hero-line:#1d2836;
+    --body-bg:#f4f5f7;
+    --surface:#ffffff;
+    --text:#11161d;
+    --muted:#5b6673;
+    --line:#dcdfe4;
+    --accent:#0e8078;
+    --accent-bright:#2dd4bf;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Helvetica Neue","Noto Sans",sans-serif;
+    --maxw:1080px;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--body);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Helvetica Neue","Noto Sans",sans-serif;
-    font-size:17px;line-height:1.65;
+    margin:0;background:var(--body-bg);color:var(--text);
+    font-family:var(--sans);font-size:16.5px;line-height:1.62;
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
     overflow-wrap:break-word;
   }
-  h1,h2,h3{color:var(--ink);margin:0;line-height:1.22;letter-spacing:-0.02em}
+  h1,h2,h3{color:var(--text);margin:0;line-height:1.2;letter-spacing:-0.015em}
   p{margin:0}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
   img{max-width:100%;display:block}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
   .skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--accent);padding:10px 14px;z-index:100}
   .skip:focus{left:12px;top:12px}
+  .ico{width:15px;height:15px;flex:none}
 
-  /* header */
-  .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
-  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px}
-  .brand{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-0.01em;white-space:nowrap}
-  .brand:hover{text-decoration:none;color:var(--accent)}
-  .nav{display:flex;align-items:center;gap:26px}
-  .nav a{font-size:14.5px;font-weight:500;color:var(--body)}
-  .nav a:hover{color:var(--accent);text-decoration:none}
-  .nav a.nav-cta{color:#fff;background:var(--accent);padding:8px 15px;border-radius:8px;font-weight:600}
-  .nav a.nav-cta:hover{background:#1a3fae;color:#fff}
+  /* ---------- header ---------- */
+  .site-header{position:sticky;top:0;z-index:30;background:rgba(11,16,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--hero-line)}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px}
+  .brand{font-size:14.5px;font-weight:650;color:#eef3f7;letter-spacing:-0.01em;white-space:nowrap}
+  .brand:hover{text-decoration:none;color:var(--accent-bright)}
+  .nav{display:flex;align-items:center;gap:22px}
+  .nav a{font-family:var(--mono);font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;color:#93a4b4}
+  .nav a:hover{color:#eef3f7;text-decoration:none}
+  .nav a.nav-cta{color:#04231f;background:var(--accent-bright);padding:7px 13px;border-radius:3px;font-weight:700}
+  .nav a.nav-cta:hover{background:#5eead4;color:#04231f}
 
-  /* hero */
-  .hero{padding:76px 0 68px}
-  .hero-grid{display:grid;grid-template-columns:1.55fr .75fr;gap:48px;align-items:center}
-  .eyebrow{font-size:12.5px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-  .hero h1{font-size:clamp(2.35rem,4.6vw,3.35rem);font-weight:700;margin-bottom:10px}
-  .hero .role{font-size:clamp(1.1rem,2vw,1.32rem);font-weight:550;color:var(--ink);margin-bottom:6px}
-  .hero .place{font-size:.95rem;color:var(--muted);margin-bottom:22px}
-  .hero .lede{font-size:1.06rem;max-width:56ch}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .ico{width:17px;height:17px;flex:none;display:inline-block;vertical-align:-3px;margin-right:1px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;font-size:.95rem;font-weight:600;border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:#1a3fae;text-decoration:none;color:#fff}
-  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
-  .btn-ghost:hover{border-color:#c6ccd8;text-decoration:none;color:var(--ink)}
-  .photo-wrap{margin:0;justify-self:end;width:100%;max-width:290px}
-  .photo-wrap img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--alt)}
+  /* ---------- hero ---------- */
+  .hero{
+    padding:0;background:var(--hero);color:#c7d3df;border-bottom:1px solid var(--hero-line);
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:34px 34px;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.5fr .8fr;gap:56px;align-items:center;padding-top:68px;padding-bottom:64px}
+  .hero-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:18px}
+  .hero h1{font-size:clamp(2.2rem,4.4vw,3.15rem);font-weight:700;color:#f4f8fb;margin-bottom:12px}
+  .hero .role{font-size:1.06rem;font-weight:550;color:#dbe4ec;margin-bottom:8px}
+  .hero .place{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#7f92a3;margin-bottom:20px}
+  .hero .lede{font-size:1rem;color:#a7b6c4;max-width:58ch}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:3px;font-size:.9rem;font-weight:650;border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .btn-primary{background:var(--accent-bright);color:#04231f}
+  .btn-primary:hover{background:#5eead4;text-decoration:none;color:#04231f}
+  .btn-ghost{border-color:#2c3a49;color:#dbe4ec;background:transparent}
+  .btn-ghost:hover{border-color:#41546a;background:#141e28;text-decoration:none;color:#fff}
+  .portrait{position:relative;justify-self:end;width:100%;max-width:296px;margin:0}
+  .portrait::before{content:"";position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;background:rgba(45,212,191,.16);border:1px solid rgba(45,212,191,.42)}
+  .portrait img{position:relative;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:1px solid #33455a;background:#131c25}
 
-  /* sections */
-  section{padding:70px 0;border-top:1px solid var(--line)}
-  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
-  .section-head h2{font-size:1.5rem;font-weight:650}
-  .section-head .rule{flex:1;height:1px;background:var(--line)}
-  .section-intro{max-width:62ch;color:var(--body)}
+  /* ---------- sections ---------- */
+  section{padding:62px 0}
+  .band{border-top:1px solid var(--line)}
+  .sec-label{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 24px}
+  .sec-label .num{color:#9aa4af;font-weight:400}
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-intro{max-width:66ch;color:#2b333d}
 
-  /* timeline */
-  .timeline{position:relative;margin-top:36px;padding-left:28px}
-  .timeline::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:var(--line)}
-  .job{position:relative;padding-bottom:38px}
-  .job:last-child{padding-bottom:0}
-  .job::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-  .job h3{font-size:1.06rem;font-weight:650}
+  /* ---------- experience ---------- */
+  .jobs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .job{display:grid;grid-template-columns:210px 1fr;gap:34px;padding:26px 0 28px;border-bottom:1px solid var(--line)}
+  .job-when{font-family:var(--mono);font-size:.76rem;line-height:1.55;color:#2b333d;letter-spacing:.01em;padding-top:3px}
+  .job-when .place{display:block;color:var(--muted);font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+  .job h3{font-size:1.04rem;font-weight:650;margin-bottom:4px}
   .job .org{color:var(--accent);font-weight:600}
-  .job .sep{color:#c2c8d4;font-weight:400;padding:0 4px}
-  .job-meta{font-size:.9rem;color:var(--muted);margin-top:5px}
-  .bullets{margin:12px 0 0;padding-left:20px;color:var(--body);font-size:.98rem}
-  .bullets li{margin-bottom:5px}
+  .job .sep{color:#b9c1ca;font-weight:400;padding:0 3px}
+  .bullets{margin:10px 0 0;padding-left:18px;font-size:.96rem;color:#2b333d}
+  .bullets li{margin-bottom:4px}
   .bullets li::marker{color:var(--accent)}
 
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
-  .skill{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
-  .skill h3{font-size:.92rem;font-weight:650;margin-bottom:12px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:.82rem;color:var(--body);background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  /* ---------- skills ---------- */
+  .skills{margin:0;border-top:1px solid var(--line)}
+  .skill-row{display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+  .skill-row h3{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2b333d;padding-top:5px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:.78rem;color:#1b232c;background:var(--surface);border:1px solid #cfd5dc;border-radius:3px;padding:4px 9px}
 
-  /* two-column blocks */
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:30px}
-  .col-label{font-size:.78rem;font-weight:650;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:.45rem 0 14px}
-  .item{padding-bottom:22px}
-  .item:last-child{padding-bottom:0}
-  .item h3{font-size:1rem;font-weight:650;margin-bottom:4px}
+  /* ---------- education ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:4px}
+  .col-label{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .item{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+  .item h3{font-size:.99rem;font-weight:650;margin-bottom:4px}
   .item .meta{font-size:.9rem;color:var(--muted)}
-  .item p.detail{margin-top:6px;font-size:.96rem}
-  .status{font-weight:400;color:var(--muted);font-size:.9rem;white-space:nowrap}
-  .langs{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
-  .lang strong{color:var(--ink);font-weight:650;display:block;font-size:.92rem;margin-bottom:2px}
-  .lang span{font-size:.92rem;color:var(--body);display:block}
+  .item .detail{font-size:.92rem;margin-top:4px;color:#2b333d}
+  .status{font-family:var(--mono);font-size:.76rem;color:var(--muted);font-weight:400;white-space:nowrap}
+  .langs{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  .langs .col-label{margin:0;padding:0;border:none}
+  .langs .val{font-size:.95rem;color:#2b333d}
 
-  /* contact */
-  .contact{background:var(--ink);border-top:none;color:#c8d1e0}
-  .contact h2{color:#fff;font-size:1.5rem;font-weight:650;margin-bottom:10px}
-  .contact .rule{background:#26324a}
-  .contact .section-head h2{color:#fff}
-  .contact p{max-width:52ch}
-  .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-  .contact-links a{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a3550;border-radius:9px;padding:10px 16px;color:#e7ecf5;font-size:.93rem;font-weight:550}
-  .contact-links a:hover{border-color:#3d4b6b;background:#161f33;text-decoration:none;color:#fff}
-  .contact-links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .contact-links a.primary:hover{background:#1a3fae}
-  .foot{margin-top:44px;padding-top:22px;border-top:1px solid #232f47;font-size:.84rem;color:#8b98b0}
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--ink);border-top:1px solid #1b2531;color:#c7d3df;
+    background-image:
+      linear-gradient(to right,rgba(255,255,255,.028) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:34px 34px;
+  }
+  .contact .sec-label{color:var(--accent-bright)}
+  .contact .sec-label .num{color:#5d6d7d}
+  .contact .sec-label::after{background:#233040}
+  .contact p{max-width:52ch;color:#a7b6c4}
+  .contact-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  .contact-links a{display:inline-flex;align-items:center;gap:8px;border:1px solid #2a3847;border-radius:3px;padding:9px 15px;color:#e3ebf2;font-size:.9rem;font-weight:550}
+  .contact-links a:hover{border-color:#41546a;background:#131d27;text-decoration:none;color:#fff}
+  .contact-links a.primary{background:var(--accent-bright);border-color:var(--accent-bright);color:#04231f;font-weight:700}
+  .contact-links a.primary:hover{background:#5eead4}
+  .foot{margin-top:38px;padding-top:18px;border-top:1px solid #1d2836;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:#76889a}
 
+  /* ---------- responsive ---------- */
   @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:34px}
-    .photo-wrap{justify-self:start;max-width:200px;order:-1}
-    .skills{grid-template-columns:1fr 1fr}
-    .cols{grid-template-columns:1fr;gap:30px}
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:44px;padding-bottom:48px}
+    .portrait{justify-self:start;max-width:220px;order:-1}
+    .cols{grid-template-columns:1fr;gap:34px}
+    .job,.skill-row{grid-template-columns:1fr;gap:6px}
+    .skill-row h3{padding-top:0}
   }
   @media (max-width:720px){
     .nav a:not(.nav-cta){display:none}
-    .site-header .wrap{min-height:58px}
   }
   @media (max-width:600px){
     body{font-size:16px}
     .wrap{padding:0 20px}
-    .hero{padding:48px 0 46px}
-    section{padding:52px 0}
-    .skills{grid-template-columns:1fr;gap:12px}
-    .timeline{padding-left:24px}
-    .job::before{left:-23px}
-    .timeline::before{left:5px}
-    .job h3{display:block}
-    .job .sep{display:none}
-    .job .org{display:block;margin-top:2px;font-size:1rem}
-    .chip{white-space:normal}
-    .contact-links a{width:100%;justify-content:center}
+    section{padding:48px 0}
+    .job{padding:22px 0 24px}
+    .job h3{font-size:1rem}
     .actions .btn{flex:1 1 auto;justify-content:center}
+    .contact-links a{width:100%;justify-content:center}
+    .portrait::before{top:10px;left:10px;right:-10px;bottom:-10px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -175,111 +185,112 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-name">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div>
-        <p class="eyebrow">IT Specialist</p>
+        <p class="hero-label">IT Specialist</p>
         <h1 id="hero-name">Abdelfattah Anwar Mohamed</h1>
         <p class="role">End-user IT support · Windows, Microsoft 365, hardware</p>
         <p class="place">Cairo, Egypt</p>
-        <p class="lede">I handle day-to-day IT support: Windows laptops and desktops, Outlook and Office 365 email, printers and peripherals, and software installs. When an issue needs Level&nbsp;2, I hand it over with the checks already done.</p>
+        <p class="lede">Day-to-day end-user support across Windows laptops and desktops, Outlook and Office 365, printers and peripherals, and software deployment. Issues that need Level&nbsp;2 are escalated with the troubleshooting already documented.</p>
         <div class="actions">
           <a class="btn btn-primary" href="Abdelfattah_Anwar_CV.pdf" download>Download CV (PDF)</a>
           <a class="btn btn-ghost" href="mailto:abdelfattah.sabek@gmail.com">Email me</a>
           <a class="btn btn-ghost" href="https://wa.me/201286867028" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>
         </div>
       </div>
-      <figure class="photo-wrap">
+      <figure class="portrait">
         <img src="abdelfattah-sabek.jpg" width="640" height="640" alt="Portrait of Abdelfattah Anwar Mohamed">
       </figure>
     </div>
   </section>
 
-  <section id="profile" aria-labelledby="profile-h">
+  <section id="profile" class="band" aria-labelledby="profile-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="profile-h">Profile</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <p class="section-intro">IT Specialist with over a year of hands-on end-user support, after nine years in accounting. I support end users across Windows 7, 10 and 11, Outlook and Office 365 email, printers and peripherals, and software installation. I document each fix and hand Level&nbsp;2 the checks already done. I am now focused on IT support and building toward networking.</p>
+      <h2 class="sec-label" id="profile-h"><span class="num">01</span>Profile</h2>
+      <p class="sec-intro">IT Specialist with over a year of hands-on end-user support, after nine years in accounting. Supports end users across Windows 7/10/11, Outlook and Office 365, printers and peripherals, and software deployment. Documents each fix and escalates to Level&nbsp;2 with the troubleshooting already documented. Now focused on IT support and building toward networking.</p>
     </div>
   </section>
 
-  <section id="experience" aria-labelledby="exp-h">
+  <section id="experience" class="band" aria-labelledby="exp-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="exp-h">Experience</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+      <h2 class="sec-label" id="exp-h"><span class="num">02</span>Experience</h2>
 
-      <div class="timeline">
+      <div class="jobs">
 
         <article class="job">
-          <h3>IT Specialist <span class="sep">·</span> <span class="org">Ultra Techno Trade</span></h3>
-          <p class="job-meta">September 2025 – Present · Cairo, Maadi · Full time</p>
-          <ul class="bullets">
-            <li>Provide end-user support for 15 employees across the company, from first report to fix.</li>
-            <li>Support Windows 7, 10 and 11 users, including software installation.</li>
-            <li>Set up Outlook and Office 365 email, and fix email faults.</li>
-            <li>Fix printer and peripheral connection problems.</li>
-            <li>Set up workstations and onboard new hires.</li>
-            <li>Give remote support with TeamViewer and AnyDesk.</li>
-            <li>Write knowledge base articles on common issues and fixes.</li>
-            <li>Escalate complex issues to Level 2 with the checks already done.</li>
-          </ul>
+          <div class="job-when">September 2025 – Present<span class="place">Cairo, Maadi · Full time</span></div>
+          <div>
+            <h3>IT Specialist <span class="sep">·</span> <span class="org">Ultra Techno Trade</span></h3>
+            <ul class="bullets">
+              <li>Provide end-user support for 15 employees across the company, from first report to fix.</li>
+              <li>Support Windows 7, 10 and 11 users, including software installation.</li>
+              <li>Set up Outlook and Office 365 email, and fix email faults.</li>
+              <li>Fix printer and peripheral connection problems.</li>
+              <li>Set up workstations and onboard new hires.</li>
+              <li>Give remote support with TeamViewer and AnyDesk.</li>
+              <li>Write knowledge base articles on common issues and fixes.</li>
+              <li>Escalate complex issues to Level 2 with the troubleshooting already documented.</li>
+            </ul>
+          </div>
         </article>
 
         <article class="job">
-          <h3>IT Support Specialist <span class="sep">·</span> <span class="org">Ultra Techno Trade</span></h3>
-          <p class="job-meta">January 2023 – May 2024 · Part time</p>
-          <ul class="bullets">
-            <li>Gave part-time end-user support while working full time in accounting.</li>
-            <li>Handled desktop, email and software problems, and logged the tickets.</li>
-            <li>Passed complex cases to senior IT staff.</li>
-          </ul>
+          <div class="job-when">January 2023 – May 2024<span class="place">Part time</span></div>
+          <div>
+            <h3>IT Support Specialist <span class="sep">·</span> <span class="org">Ultra Techno Trade</span></h3>
+            <ul class="bullets">
+              <li>Gave part-time end-user support while working full time in accounting.</li>
+              <li>Handled desktop, email and software problems, and logged the tickets.</li>
+              <li>Passed complex cases to senior IT staff.</li>
+            </ul>
+          </div>
         </article>
 
         <article class="job">
-          <h3>General Accountant <span class="sep">·</span> <span class="org">IT Flag</span></h3>
-          <p class="job-meta">July 2022 – August 2025 · Joined as Auditor</p>
-          <ul class="bullets">
-            <li>Kept the books and ran accounts receivable.</li>
-            <li>Managed project budgets and custody settlements.</li>
-            <li>Built financial reports and dashboards in Excel and Power BI.</li>
-            <li>Ran internal audits and worked daily in Zoho ERP.</li>
-          </ul>
+          <div class="job-when">July 2022 – August 2025<span class="place">Joined as Auditor</span></div>
+          <div>
+            <h3>General Accountant <span class="sep">·</span> <span class="org">IT Flag</span></h3>
+            <ul class="bullets">
+              <li>Kept the books and ran accounts receivable.</li>
+              <li>Managed project budgets and custody settlements.</li>
+              <li>Built financial reports and dashboards in Excel and Power BI.</li>
+              <li>Ran internal audits and worked daily in Zoho ERP.</li>
+            </ul>
+          </div>
         </article>
 
         <article class="job">
-          <h3>Head of Department <span class="sep">·</span> <span class="org">IT Flag</span></h3>
-          <p class="job-meta">January 2022 – June 2022</p>
-          <ul class="bullets">
-            <li>Supervised daily operations and coordinated workflow between teams.</li>
-            <li>Produced Zoho ERP reports for management.</li>
-          </ul>
+          <div class="job-when">January 2022 – June 2022</div>
+          <div>
+            <h3>Head of Department <span class="sep">·</span> <span class="org">IT Flag</span></h3>
+            <ul class="bullets">
+              <li>Supervised daily operations and coordinated workflow between teams.</li>
+              <li>Produced Zoho ERP reports for management.</li>
+            </ul>
+          </div>
         </article>
 
         <article class="job">
-          <h3>Accountant to Head of Department <span class="sep">·</span> <span class="org">Al-Lewaa for Information Technology</span></h3>
-          <p class="job-meta">August 2016 – December 2021</p>
-          <ul class="bullets">
-            <li>Moved from accountant to head of department over five years.</li>
-            <li>Did full-cycle accounting in Odoo ERP.</li>
-          </ul>
+          <div class="job-when">August 2016 – December 2021</div>
+          <div>
+            <h3>Accountant to Head of Department <span class="sep">·</span> <span class="org">Al-Lewaa for Information Technology</span></h3>
+            <ul class="bullets">
+              <li>Moved from accountant to head of department over five years.</li>
+              <li>Did full-cycle accounting in Odoo ERP.</li>
+            </ul>
+          </div>
         </article>
 
       </div>
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-h">
+  <section id="skills" class="band" aria-labelledby="skills-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="skills-h">Skills</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+      <h2 class="sec-label" id="skills-h"><span class="num">03</span>Skills</h2>
 
       <div class="skills">
-        <div class="skill">
+        <div class="skill-row">
           <h3>Support</h3>
           <div class="chips">
             <span class="chip">Windows 7 / 10 / 11</span>
@@ -289,7 +300,7 @@
             <span class="chip">AnyDesk</span>
           </div>
         </div>
-        <div class="skill">
+        <div class="skill-row">
           <h3>Email &amp; Office</h3>
           <div class="chips">
             <span class="chip">Outlook</span>
@@ -297,7 +308,7 @@
             <span class="chip">Microsoft 365</span>
           </div>
         </div>
-        <div class="skill">
+        <div class="skill-row">
           <h3>Hardware</h3>
           <div class="chips">
             <span class="chip">Printer &amp; peripheral setup</span>
@@ -305,7 +316,7 @@
             <span class="chip">Software installation</span>
           </div>
         </div>
-        <div class="skill">
+        <div class="skill-row">
           <h3>Networking</h3>
           <div class="chips">
             <span class="chip">LAN / WAN</span>
@@ -313,7 +324,7 @@
             <span class="chip">CCNA in progress</span>
           </div>
         </div>
-        <div class="skill">
+        <div class="skill-row">
           <h3>Systems &amp; Data</h3>
           <div class="chips">
             <span class="chip">Zoho ERP</span>
@@ -327,18 +338,16 @@
     </div>
   </section>
 
-  <section id="education" aria-labelledby="edu-h">
+  <section id="education" class="band" aria-labelledby="edu-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="edu-h">Education</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+      <h2 class="sec-label" id="edu-h"><span class="num">04</span>Education</h2>
 
       <div class="cols">
         <div>
+          <p class="col-label">Degrees</p>
           <div class="item">
             <h3>Bachelor of Management Information Systems</h3>
-            <p class="meta">High Institute for Computers and Management Information Systems (HICMIS) · 2015 – 2019</p>
+            <p class="meta">High Institute for Computers and Management Information Systems&nbsp;(HICMIS) · 2015 – 2019</p>
             <p class="detail">Grade: Good (65%)</p>
           </div>
           <div class="item">
@@ -347,7 +356,7 @@
           </div>
         </div>
         <div>
-          <h3 class="col-label">Certifications</h3>
+          <p class="col-label">Certifications</p>
           <div class="item">
             <h3>Microsoft Power BI Engineer</h3>
             <p class="meta">Digital Egypt Pioneers Initiative (DEPI), Ministry of Communications and IT · April – October 2024</p>
@@ -357,26 +366,24 @@
             <p class="meta">Digital Egypt Pioneers Initiative (DEPI) · 2024</p>
           </div>
           <div class="item">
-            <h3>Windows Server 2019 <span class="status">&middot; in progress</span></h3>
+            <h3>Windows Server 2019 <span class="status">· in progress</span></h3>
           </div>
           <div class="item">
-            <h3>CCNA <span class="status">&middot; in progress</span></h3>
+            <h3>CCNA <span class="status">· in progress</span></h3>
           </div>
         </div>
       </div>
 
       <div class="langs">
-        <div class="lang"><strong>Languages</strong><span>Arabic, native &middot; English, upper-intermediate (B1)</span></div>
+        <p class="col-label">Languages</p>
+        <p class="val">Arabic, native · English, upper-intermediate (B1)</p>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="contact-h">Contact</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
+      <h2 class="sec-label" id="contact-h"><span class="num">05</span>Contact</h2>
       <p>Open to IT support roles in Cairo. The quickest way to reach me is email or phone.</p>
       <div class="contact-links">
         <a class="primary" href="mailto:abdelfattah.sabek@gmail.com">abdelfattah.sabek@gmail.com</a>
